@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="An integrated concept for underground floodwater storage and small-scale hydropower generation.">
+  <title>Smart Flood Storage & Micro Hydropower</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy: #071426;
+      --navy-soft: #0c2036;
+      --panel: #102941;
+      --blue: #248cff;
+      --cyan: #45d0ec;
+      --green: #42dca9;
+      --ink: #eaf3fb;
+      --muted: #9ab0c3;
+      --line: rgba(149, 183, 210, .18);
+      --font: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body { margin: 0; color: var(--ink); background: #f5f8fb; font-family: var(--font); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #67e1f1; outline-offset: 3px; }
+    .wrap { width: min(1160px, calc(100% - 44px)); margin-inline: auto; }
+    .section { padding: 92px 0; }
+    .dark { color: var(--ink); background: var(--navy); }
+    .eyebrow { color: #43b9e3; font-size: .73rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .section-title { margin: 10px 0 12px; color: #172f44; font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.12; letter-spacing: -.045em; }
+    .dark .section-title { color: var(--ink); }
+    .section-title span { color: #299ce0; }
+    .dark .section-title span { color: var(--cyan); }
+    .section-intro { max-width: 660px; margin: 0; color: #6a7e90; }
+    .dark .section-intro { color: var(--muted); }
+
+    .header { position: sticky; z-index: 20; top: 0; color: var(--ink); border-bottom: 1px solid var(--line); background: rgba(7, 20, 38, .94); backdrop-filter: blur(16px); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 850; letter-spacing: .08em; line-height: 1.1; }
+    .brand-mark { display: grid; width: 39px; height: 39px; place-items: center; color: var(--cyan); border: 1px solid #287795; border-radius: 11px; background: #0b2b42; }
+    .brand-mark svg { width: 23px; }
+    .brand small { display: block; margin-top: 5px; color: #91a7ba; font-size: .58rem; letter-spacing: .15em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(13px, 2vw, 25px); }
+    .nav-links a { color: #c0ceda; font-size: .78rem; font-weight: 650; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-links .nav-button { padding: 9px 13px; color: white; border: 1px solid #287995; border-radius: 7px; background: #102c43; }
+    .menu-toggle { display: none; width: 42px; height: 42px; color: #fff; border: 1px solid var(--line); border-radius: 8px; background: transparent; cursor: pointer; }
+
+    .hero { position: relative; overflow: hidden; padding: 74px 0 30px; background: radial-gradient(ellipse at 75% 40%, #103d5a 0, transparent 38%), linear-gradient(120deg, #071426, #0b1d32); }
+    .hero::before { position: absolute; inset: 0; content: ""; pointer-events: none; opacity: .14; background-image: linear-gradient(rgba(139, 191, 220, .2) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 191, 220, .2) 1px, transparent 1px); background-size: 55px 55px; mask-image: linear-gradient(90deg, transparent, black); }
+    .hero-grid { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 40px; }
+    .hero h1 { margin: 17px 0; font-size: clamp(2.6rem, 5.2vw, 4.7rem); line-height: 1.04; letter-spacing: -.065em; }
+    .hero h1 span { color: var(--cyan); }
+    .hero-copy > p { max-width: 555px; color: #b6c5d2; }
+    .tagline { color: #f2f7fb !important; font-size: 1.08rem; font-weight: 750; }
+    .tagline span { color: var(--cyan); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 0 17px; color: white; border: 1px solid transparent; border-radius: 7px; background: linear-gradient(120deg, #1875ed, #13a0df); font-size: .83rem; font-weight: 750; transition: transform .2s, box-shadow .2s; cursor: pointer; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 10px 25px #1377e544; }
+    .button.outline { border-color: #416077; background: #ffffff08; }
+    .hero-note { margin-top: 20px; color: #849aad; font-size: .75rem; }
+    .hero-art { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+    .hero-art svg { display: block; width: 100%; height: auto; }
+    .hero-foot { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 32px; color: #91a5b8; font-size: .68rem; font-weight: 800; letter-spacing: .14em; }
+    .hero-foot i { width: 35px; height: 1px; background: #355069; }
+
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: start; gap: 70px; }
+    .about-copy h2 { margin: 10px 0 17px; color: #12263b; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; letter-spacing: -.04em; }
+    .about-copy p { color: #667b8f; }
+    .about-cards { display: grid; gap: 12px; }
+    .about-card { display: flex; gap: 15px; padding: 20px; border: 1px solid #e1eaf0; border-radius: 11px; background: #fff; box-shadow: 0 10px 30px #18344b08; }
+    .about-card .icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; color: #178ad1; border-radius: 10px; background: #eaf6fc; }
+    .about-card h3 { margin: 0 0 4px; color: #172f44; font-size: 1rem; }
+    .about-card p { margin: 0; color: #687d8e; font-size: .86rem; }
+    .note { margin-top: 10px; padding: 13px 15px; color: #657b8f; border-left: 3px solid #2099db; background: #eef6fa; font-size: .78rem; }
+
+    .workflow { background: radial-gradient(ellipse at 50% 10%, #12324b, #071426 67%); }
+    .workflow-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-top: 38px; }
+    .step { position: relative; min-height: 190px; padding: 19px; border: 1px solid var(--line); border-radius: 10px; background: #ffffff06; transition: transform .2s, border-color .2s, background .2s; }
+    .step:hover { transform: translateY(-4px); border-color: #399fc1; background: #1b7b9917; }
+    .step-number { color: #56c5e1; font-size: .76rem; font-weight: 800; letter-spacing: .1em; }
+    .step h3 { margin: 12px 0 6px; font-size: 1rem; }
+    .step p { margin: 0; color: #9bb0c2; font-size: .82rem; }
+    .flow-line { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 11px; margin-top: 25px; color: #abc0d0; font-size: .72rem; font-weight: 800; letter-spacing: .1em; }
+    .flow-line span { padding: 6px 10px; border: 1px solid var(--line); border-radius: 5px; }
+    .flow-line b { color: var(--cyan); }
+
+    .components { background: #f5f8fb; }
+    .component-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 34px; }
+    .component { overflow: hidden; min-height: 256px; padding: 18px; border: 1px solid #e0e8ee; border-radius: 11px; background: white; transition: transform .22s, box-shadow .22s; }
+    .component:hover { transform: translateY(-5px); box-shadow: 0 15px 32px #153d5815; }
+    .component-art { display: grid; height: 92px; margin-bottom: 15px; place-items: center; color: #168bd1; border-radius: 8px; background: radial-gradient(circle, #fff 0 22%, transparent 23%), linear-gradient(135deg, #e6f4fa, #f3f8fb); }
+    .component-art svg { width: 36px; height: 36px; }
+    .component small { color: #168ac4; font-weight: 800; letter-spacing: .1em; }
+    .component h3 { margin: 5px 0 7px; color: #183147; font-size: 1rem; line-height: 1.3; }
+    .component p { margin: 0; color: #687d8e; font-size: .82rem; }
+
+    .sim-shell { overflow: hidden; margin-top: 34px; border: 1px solid #28465c; border-radius: 13px; background: #0a1a2b; box-shadow: 0 24px 60px #0003; }
+    .sim-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 21px; border-bottom: 1px solid var(--line); }
+    .sim-header strong { display: block; font-size: .85rem; letter-spacing: .1em; }
+    .sim-header small { display: block; color: #8ba1b4; font-size: .68rem; }
+    .demo { padding: 6px 9px; color: #f0c77c; border: 1px solid #916f37; border-radius: 5px; background: #7a541c25; font-size: .68rem; font-weight: 800; letter-spacing: .1em; }
+    .sim-content { display: grid; grid-template-columns: 260px 1fr; gap: 18px; padding: 19px; }
+    .sim-controls h3 { margin: 0 0 4px; font-size: .95rem; }
+    .sim-controls > p { margin: 0 0 14px; color: #8da3b5; font-size: .77rem; }
+    .mode-list { display: grid; gap: 8px; }
+    .mode { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 11px; color: #b9c9d6; text-align: left; border: 1px solid var(--line); border-radius: 8px; background: #ffffff04; cursor: pointer; transition: .2s; }
+    .mode:hover, .mode.selected { color: white; border-color: #36b3d2; background: #137b9b27; }
+    .mode b { display: block; font-size: .8rem; }
+    .mode small { display: block; color: #8ca2b4; font-size: .68rem; }
+    .mode .check { color: transparent; }
+    .mode.selected .check { color: var(--cyan); }
+    .meter { margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--line); }
+    .meter-label { display: flex; justify-content: space-between; color: #9bb0c1; font-size: .69rem; font-weight: 750; }
+    .meter-label strong { color: var(--cyan); font-size: .95rem; }
+    .meter-track { height: 7px; margin: 9px 0 5px; overflow: hidden; border-radius: 9px; background: #ffffff18; }
+    .meter-fill { width: 28%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #1886f0, #49d7e9); transition: width .8s ease; }
+    .meter-note { color: #7f95a8; font-size: .65rem; }
+    .sim-stage { position: relative; height: 344px; min-height: 290px; overflow: hidden; border: 1px solid #20384f; border-radius: 9px; background: linear-gradient(145deg, #091a2c, #061220 72%); transition: background .5s; }
+    .sim-stage::before { position: absolute; z-index: 0; top: 0; right: 0; left: 0; height: 42%; content: ""; border-bottom: 2px solid #020811; background: linear-gradient(180deg, #102940, #0d2236); pointer-events: none; }
+    .sim-stage[data-mode="heavy"] { background: linear-gradient(145deg, #0a2236, #061220 72%); }
+    .sim-stage[data-mode="flood"] { background: linear-gradient(145deg, #102436, #061220 72%); }
+    .sim-label { position: absolute; z-index: 5; top: 4%; left: 2.4%; color: #b5c5d5; font-size: clamp(.55rem, 1.1vw, .68rem); font-weight: 800; letter-spacing: .1em; }
+    .weather { position: absolute; z-index: 5; top: 3.5%; right: 2%; padding: 3px 10px; color: #4be0ba; border: 1px solid #08795f; border-radius: 5px; background: #052319; font-size: clamp(.55rem, 1vw, .68rem); font-weight: 850; letter-spacing: .07em; }
+    [data-mode="heavy"] .weather { color: #ffd47c; border-color: #8b6932; background: #30240e; }
+    [data-mode="flood"] .weather { color: #ff9a91; border-color: #8b3b40; background: #301619; }
+    .rain { position: absolute; z-index: 1; inset: 12% 0 56%; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .rain i { position: absolute; top: -20px; width: 2px; height: 18px; background: #9deafa; transform: rotate(15deg); animation: rain .7s linear infinite; }
+    .rain i:nth-child(1) { left: 12%; animation-delay: -.2s; }.rain i:nth-child(2) { left: 24%; animation-delay: -.6s; }.rain i:nth-child(3) { left: 38%; animation-delay: -.35s; }.rain i:nth-child(4) { left: 53%; animation-delay: -.8s; }.rain i:nth-child(5) { left: 67%; animation-delay: -.5s; }.rain i:nth-child(6) { left: 83%; animation-delay: -.1s; }.rain i:nth-child(7) { left: 93%; animation-delay: -.7s; }
+    [data-mode="heavy"] .rain { opacity: .65; } [data-mode="flood"] .rain { opacity: 1; }
+    .building { position: absolute; top: 12%; width: 9.5%; height: 32%; border: 1px solid #18334d; background: repeating-linear-gradient(90deg, #142d47 0 3px, transparent 3px 9px), #0c2035; }
+    .building.one { left: 8%; }.building.two { top: 22%; left: 21.5%; width: 8%; height: 24%; }.building.three { top: 16%; left: 55%; width: 11%; height: 30%; }
+    .inlet-label { position: absolute; z-index: 3; top: 40%; left: 7.5%; padding: 3px 5px; color: #d3e2ec; border: 1px solid #49647d; border-radius: 4px; background: #0c2035; font-size: clamp(.45rem, .9vw, .58rem); font-weight: 750; }
+    .inlet-pipe { position: absolute; z-index: 2; top: 47%; left: 11%; width: 8%; height: 22%; border-left: 4px solid #3b5872; border-bottom: 4px solid #3b5872; }
+    .filter-box { position: absolute; z-index: 3; top: 53%; left: 8.3%; display: grid; width: 5.2%; min-width: 39px; height: 12%; min-height: 38px; place-items: center; color: #b9d1e0; border: 1px solid #0b84b5; border-radius: 5px; background: #0a2033; font-size: clamp(.45rem, .9vw, .58rem); font-weight: 750; }
+    .pipe-in { position: absolute; z-index: 2; top: 68%; left: 13.5%; width: 7.5%; border-top: 4px solid #3b5872; }
+    .flow-path { position: absolute; z-index: 1; top: 78%; height: 3px; background: repeating-linear-gradient(90deg, #21c9ec 0 8px, transparent 8px 13px); opacity: .95; }
+    .flow-to-pump { left: 65%; width: 13%; }
+    .flow-to-turbine { left: 78%; width: 4.5%; }
+    .flow-outlet { left: 87%; width: 12%; }
+    .stream { position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: #a4f6ff; box-shadow: 0 0 9px #32cfea; opacity: 0; }
+    [data-mode="heavy"] .stream, [data-mode="flood"] .stream { opacity: 1; animation: flow 1.5s linear infinite; }
+    [data-mode="flood"] .stream { animation-duration: .7s; }
+    .tank { position: absolute; z-index: 2; top: 57%; left: 20.8%; width: 45.5%; height: 42%; overflow: hidden; border: 2px solid #087ba8; border-radius: 7px; background: #08182a; box-shadow: 0 0 22px #0e8bb41b; }
+    .tank-title { position: relative; z-index: 2; padding: 5px 10px; color: #a9bacb; font-size: clamp(.5rem, 1vw, .64rem); font-weight: 800; letter-spacing: .09em; }
+    .water { position: absolute; right: 0; bottom: 0; left: 0; height: 23%; background: linear-gradient(180deg, #44c9e8, #0879ce); transition: height .9s ease; }
+    .water::before { position: absolute; top: -2px; left: 0; width: 100%; height: 3px; content: ""; background: #a4efff; }
+    .tank-value { position: absolute; z-index: 3; right: 3%; bottom: 4%; color: #effcff; font-size: clamp(.65rem, 1.1vw, .78rem); font-weight: 800; }
+    .sensor-line { position: absolute; z-index: 3; top: 0; bottom: 0; left: 63%; border-left: 1px solid #647c91; }
+    .sensor-label { position: absolute; z-index: 4; top: 54.5%; left: 49%; padding: 1px 3px; color: #57d8f3; border: 1px solid #087ba8; border-radius: 2px; background: #071729; font-size: 7px; font-weight: 800; transform: translateX(-50%); }
+    .sensor-dot { position: absolute; z-index: 4; bottom: calc(23% - 4px); left: calc(63% - 4px); width: 8px; height: 8px; border: 2px solid #87e9ff; border-radius: 50%; background: #e4faff; }
+    .arduino { position: absolute; z-index: 3; top: 48%; left: 68.5%; display: grid; width: 14%; height: 15%; align-content: center; justify-items: center; color: #e2edf5; border: 1.5px solid #06a9e3; border-radius: 6px; background: #091a2d; font-size: clamp(.55rem, 1vw, .68rem); font-weight: 800; line-height: 1.2; }
+    .arduino small { margin-bottom: 3px; padding: 1px 5px; color: #55e1f4; border: 1px solid #08a0d4; border-radius: 3px; font-size: .48rem; }
+    .control-wire { position: absolute; z-index: 1; top: 63%; left: 72%; height: 9%; border-left: 1px dashed #476177; }
+    .pump { position: absolute; z-index: 3; top: 71%; left: 69%; display: grid; width: 7%; min-width: 44px; height: 17%; min-height: 50px; justify-items: center; align-content: center; gap: 2px; color: #879bad; border: 1px solid #34516a; border-radius: 5px; background: #0b1c30; font-size: clamp(.44rem, .8vw, .55rem); font-weight: 750; }
+    .pump svg { width: 26px; height: 26px; color: #91a6b8; }
+    .generator { position: absolute; z-index: 3; top: 48%; left: 86%; display: grid; width: 7%; min-width: 50px; height: 16%; min-height: 51px; place-items: center; color: #879bad; border: 1px solid #39536d; border-radius: 5px; background: #0b1c30; font-size: clamp(.45rem, .8vw, .55rem); font-weight: 750; text-align: center; line-height: 1.5; }
+    .generator.on { color: #66e4b7; border-color: #44c698; box-shadow: 0 0 18px #42dca933; }
+    .generator-wire { position: absolute; z-index: 1; top: 63%; left: 88%; width: 8%; border-top: 2px solid #435b70; transform: rotate(120deg); transform-origin: left center; }
+    .turbine { position: absolute; z-index: 3; top: 73%; left: 79.5%; display: grid; width: 6%; min-width: 44px; height: 13%; min-height: 44px; place-items: center; color: #16d4e8; border: 2px solid #05c7dd; border-radius: 50%; background: #071a2b; }
+    .turbine svg { width: 32px; height: 32px; }
+    [data-mode="heavy"] .turbine svg, [data-mode="flood"] .turbine svg { animation: spin 2s linear infinite; }
+    [data-mode="flood"] .turbine svg { animation-duration: .8s; }
+    .turbine-label { position: absolute; z-index: 3; top: 88%; left: 79%; color: #aebdcb; font-size: clamp(.44rem, .8vw, .55rem); font-weight: 750; }
+    .outlet-label { position: absolute; z-index: 3; top: 73%; right: 2%; color: #b4c3d0; font-size: clamp(.44rem, .8vw, .55rem); font-weight: 750; }
+    .rain-status { position: absolute; right: 1.5%; bottom: 1%; color: #8297a9; font-size: clamp(.4rem, .7vw, .5rem); font-weight: 750; letter-spacing: .08em; }
+    .status-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 14px 18px; border-top: 1px solid var(--line); }
+    .status { color: #849aad; font-size: .62rem; font-weight: 800; letter-spacing: .08em; }
+    .status strong { display: block; margin-top: 3px; color: #c1d0dc; font-size: .77rem; letter-spacing: .02em; }
+    .status strong::before { display: inline-block; width: 7px; height: 7px; margin-right: 7px; content: ""; border-radius: 50%; background: #718696; }
+    .status strong.on::before { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .sim-foot { padding: 11px 18px; color: #8297a9; border-top: 1px solid var(--line); font-size: .69rem; }
+
+    .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; }
+    .list { margin: 24px 0 0; padding: 0; list-style: none; }
+    .list li { display: flex; gap: 12px; padding: 13px 0; color: #536a7d; border-bottom: 1px solid #e1e9ee; }
+    .list li::before { flex: 0 0 auto; color: #188bd1; content: "◆"; font-size: .7rem; padding-top: 4px; }
+    .challenges { padding: 22px; border: 1px solid #e1e9ee; border-radius: 11px; background: white; }
+    .challenges .list li { font-size: .9rem; }
+
+    .gallery { background: radial-gradient(ellipse at 70% 40%, #12324d, var(--navy) 70%); }
+    .gallery-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 14px; margin-top: 32px; }
+    .gallery-card { overflow: hidden; padding: 0; color: inherit; text-align: left; border: 1px solid var(--line); border-radius: 10px; background: #0e253a; cursor: pointer; transition: transform .2s, border-color .2s; }
+    .gallery-card:hover { transform: translateY(-4px); border-color: #48bad5; }
+    .gallery-image { position: relative; display: grid; min-height: 210px; overflow: hidden; place-items: center; color: #61d0e7; background: radial-gradient(circle, #1d5872, transparent 55%), linear-gradient(140deg, #10243a, #0a1b2c); }
+    .gallery-image svg { width: 75px; height: 75px; opacity: .9; }
+    .gallery-image::before, .gallery-image::after { position: absolute; width: 160px; height: 160px; content: ""; border: 1px solid #57c8e42a; border-radius: 50%; }
+    .gallery-image::after { width: 230px; height: 230px; }
+    .gallery-label { display: block; padding: 14px; color: #e5eef5; border-top: 1px solid var(--line); font-size: .83rem; font-weight: 750; }
+    .gallery-label small { display: block; margin-bottom: 4px; color: #53bbd7; font-size: .62rem; letter-spacing: .12em; }
+    .conclusion { color: white; background: #f5f8fb; }
+    .conclusion-card { padding: 48px; border-radius: 14px; background: radial-gradient(ellipse at 80% 10%, #16436a, transparent 38%), linear-gradient(120deg, #0b2035, #071426); }
+    .conclusion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; margin-top: 16px; }
+    .conclusion-card h2 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.045em; }
+    .conclusion-card h2 span { color: var(--cyan); }
+    .conclusion-card p { color: #afc1d0; font-size: .9rem; }
+    .next-steps { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; padding-top: 17px; color: #a7bccb; border-top: 1px solid var(--line); font-size: .68rem; font-weight: 800; letter-spacing: .1em; }
+    footer { padding: 25px 0; color: #879bad; background: #06111f; font-size: .7rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 16px; }
+
+    dialog { width: min(650px, calc(100% - 28px)); padding: 25px; color: white; border: 1px solid #37576c; border-radius: 12px; background: #0b2034; box-shadow: 0 25px 80px #0008; }
+    dialog::backdrop { background: #020a12cc; backdrop-filter: blur(4px); }
+    .dialog-close { float: right; padding: 6px 10px; color: white; border: 1px solid var(--line); border-radius: 6px; background: transparent; cursor: pointer; }
+    dialog h2 { margin-top: 42px; }
+    dialog p { color: #a9bdcc; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes wave { to { transform: translateX(20px); } }
+    @keyframes rain { to { transform: translate(10px, 100px) rotate(15deg); } }
+    @keyframes flow { 0% { transform: translate(0, 0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(155px, 24px); opacity: 0; } }
+    @keyframes power { to { transform: translateX(36px); opacity: 0; } }
+    @media (max-width: 940px) {
+      .nav-links { gap: 12px; }.nav-links a { font-size: .7rem; }
+      .hero-grid { gap: 20px; }.workflow-grid { grid-template-columns: repeat(2, 1fr); }
+      .component-grid { grid-template-columns: repeat(2, 1fr); }.sim-content { grid-template-columns: 220px 1fr; gap: 12px; padding: 13px; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 34px, 620px); }.section { padding: 68px 0; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links { position: absolute; top: 71px; right: 0; left: 0; display: none; align-items: stretch; padding: 12px 20px 18px; background: #071426f7; border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; flex-direction: column; }.nav-links a { padding: 8px 0; font-size: .88rem; }.nav-links .nav-button { padding: 10px; text-align: center; }
+      .hero { padding-top: 49px; }.hero-grid, .about-grid, .impact-grid, .conclusion-grid { grid-template-columns: 1fr; }
+      .hero-art { max-width: 620px; }.about-grid { gap: 28px; }.gallery-grid { grid-template-columns: 1fr 1fr; }.gallery-card:first-child { grid-column: 1 / -1; }
+      .sim-content { grid-template-columns: 1fr; }.sim-stage { min-height: 320px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 28px); }.hero h1 { font-size: clamp(2.3rem, 11vw, 3.2rem); }
+      .workflow-grid, .component-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-card:first-child { grid-column: auto; }.step { min-height: 160px; }
+      .sim-header { padding: 13px; }.sim-content { padding: 10px; }.sim-stage { min-height: 275px; }
+      .tank { left: 20%; width: 47%; }.turbine { left: 79%; }.generator { left: 86%; }
+      .sim-stage { height: 300px; }
+      .status-row { grid-template-columns: repeat(2, 1fr); row-gap: 12px; }
+      .flow-line { gap: 6px; font-size: .61rem; }.flow-line span { padding: 5px 7px; }
+      .conclusion-card { padding: 28px 20px; }.footer-row { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="top">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Smart Flood Storage, home page">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8c2.4 0 2.4-2 4.8-2s2.4 2 4.8 2 2.4-2 4.8-2S19.8 8 22 8M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M4 18c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2"/></svg>
+        </span>
+        <span>SMART FLOOD<small>STORAGE & MICRO HYDRO</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">☰</button>
+      <div class="nav-links" id="primary-nav">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#system">System</a>
+        <a href="#components">Components</a><a href="#simulation">Simulation</a>
+        <a href="#benefits">Benefits</a><a href="#gallery">Gallery</a>
+        <a class="nav-button" href="#simulation">Explore Demo ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero dark" id="home">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">Civil engineering · Smart infrastructure</div>
+            <h1>SMART FLOOD<br><span>STORAGE</span> &<br>MICRO HYDROPOWER</h1>
+            <p>An integrated underground floodwater storage system paired with small-scale hydropower generation.</p>
+            <p class="tagline">Turning Floodwater Into <span>Sustainable Energy.</span></p>
+            <div class="actions">
+              <a class="button" href="#about">Explore Project →</a>
+              <a class="button outline" href="#system">How It Works ↓</a>
+            </div>
+            <p class="hero-note">Academic concept · All simulation values are labeled DEMO</p>
+          </div>
+          <div class="hero-art">
+            <svg viewBox="0 0 700 440" role="img" aria-labelledby="diagram-title diagram-desc">
+              <title id="diagram-title">Floodwater storage and micro-hydropower system illustration</title>
+              <desc id="diagram-desc">Water from city drains flows through a filter into an underground tank and drives a turbine connected to a generator.</desc>
+              <defs>
+                <linearGradient id="hero-sky" x2="0" y2="1"><stop stop-color="#15334c"/><stop offset="1" stop-color="#10283c"/></linearGradient>
+                <linearGradient id="hero-water" x2="0" y2="1"><stop stop-color="#50d2e8"/><stop offset="1" stop-color="#1478c9"/></linearGradient>
+                <pattern id="hero-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#8bb4ce" stroke-opacity=".08"/></pattern>
+              </defs>
+              <rect x="12" y="14" width="676" height="412" rx="14" fill="#0a1a2a" stroke="#29465c"/>
+              <path d="M28 28h644v168H28z" fill="url(#hero-sky)"/><path d="M28 28h644v168H28z" fill="url(#hero-grid)"/>
+              <path d="M28 198H672V414H28z" fill="#091827"/>
+              <path d="M28 198H672" stroke="#020811" stroke-width="4"/>
+              <g fill="#24445c">
+                <path d="M78 89h84v109H78z"/><path d="M178 129h64v69h-64z"/>
+                <path d="M476 100h75v98h-75z"/><path d="M568 122h76v76h-76z"/>
+              </g>
+              <g fill="#49bde2" opacity=".65">
+                <path d="M90 105h11v10H90zm22 0h11v10h-11zm22 0h11v10h-11zM90 127h11v10H90zm22 0h11v10h-11zm22 0h11v10h-11z"/>
+                <path d="M488 114h11v10h-11zm22 0h11v10h-11zm-22 21h11v10h-11zm22 0h11v10h-11zM579 136h11v10h-11zm22 0h11v10h-11z"/>
+              </g>
+              <g stroke="#82ddf0" stroke-width="2.5" opacity=".75">
+                <path d="m118 111 6-20m48 48 6-20m78 54 6-20m116-57 6-20m82 73 6-20m112-48 6-20m64 10 6-20"/>
+              </g>
+              <text x="50" y="160" fill="#b3d0df" font-size="10" letter-spacing=".6">RAIN INLET</text>
+              <path d="M100 178v73" fill="none" stroke="#405c75" stroke-width="4"/>
+              <rect x="78" y="251" width="40" height="40" rx="4" fill="#0c2035" stroke="#138bb6"/>
+              <text x="98" y="275" fill="#c6d9e6" font-size="9" font-weight="700" text-anchor="middle">FILTER</text>
+              <rect x="146" y="258" width="318" height="159" rx="8" fill="#091a2c" stroke="#087ba8" stroke-width="2"/>
+              <text x="162" y="281" fill="#afc3d3" font-size="10" font-weight="700" letter-spacing=".8">UNDERGROUND STORAGE TANK</text>
+              <path d="M148 381h314v34H148z" fill="url(#hero-water)"/>
+              <path d="M148 381h314" stroke="#a9efff" stroke-width="2"/>
+              <text x="443" y="401" fill="#effcff" font-size="12" font-weight="800" text-anchor="end">23%</text>
+              <path d="M118 271h20v49h16" fill="none" stroke="#2bc2e4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M305 259v158" stroke="#637b8f" stroke-width="1"/>
+              <rect x="286" y="246" width="39" height="12" rx="2" fill="#071729" stroke="#087ba8"/>
+              <text x="305.5" y="255" fill="#57d8f3" font-size="6" font-weight="700" text-anchor="middle">HC-SR04</text>
+              <circle cx="305" cy="381" r="4" fill="#effcff" stroke="#35c9ef" stroke-width="2"/>
+              <rect x="481" y="211" width="98" height="52" rx="6" fill="#091a2d" stroke="#06a9e3" stroke-width="1.5"/>
+              <rect x="519" y="218" width="23" height="12" rx="2" fill="#091a2d" stroke="#08a0d4"/>
+              <text x="530.5" y="227" fill="#55e1f4" font-size="6" font-weight="700" text-anchor="middle">UNO</text>
+              <text x="530" y="246" fill="#e2edf5" font-size="10" font-weight="700" text-anchor="middle">ARDUINO</text>
+              <path d="M507 263v43" stroke="#506b80" stroke-dasharray="3 3"/>
+              <path d="M464 336H672" stroke="#23c8e7" stroke-width="3" stroke-dasharray="7 6"/>
+              <rect x="483" y="306" width="48" height="56" rx="5" fill="#0b1c30" stroke="#34516a"/>
+              <circle cx="507" cy="327" r="10" fill="none" stroke="#91a6b8" stroke-width="1.5"/>
+              <path d="M507 319a8 8 0 1 1-7 11" fill="none" stroke="#91a6b8" stroke-width="1.5"/>
+              <text x="507" y="351" fill="#879bad" font-size="7" font-weight="700" text-anchor="middle">PUMP</text>
+              <path d="M600 267 582 313" stroke="#435b70" stroke-width="2"/>
+              <rect x="600" y="211" width="52" height="56" rx="5" fill="#0b1c30" stroke="#44c698"/>
+              <text x="626" y="232" fill="#66e4b7" font-size="7" font-weight="700" text-anchor="middle">GENERATOR</text>
+              <text x="626" y="247" fill="#66e4b7" font-size="8" font-weight="700" text-anchor="middle">ON</text>
+              <circle cx="570" cy="336" r="23" fill="#071a2b" stroke="#05c7dd" stroke-width="2"/>
+              <g fill="#16d4e8"><path d="M568 315h4l2 18-4 3-4-3zm20 19v4l-18 2-3-4 3-4zm-19 20h4l2-18-4-3-4 3zm-20-19v-4l18-2 3 4-3 4z"/></g>
+              <circle cx="570" cy="336" r="3" fill="#effcff"/>
+              <text x="611" y="326" fill="#b4c3d0" font-size="8" font-weight="700">WATER OUTLET</text>
+              <text x="570" y="377" fill="#aebdcb" font-size="8" font-weight="700" text-anchor="middle">TURBINE</text>
+              <circle cx="656" cy="276" r="5.5" fill="#42dca9"/>
+            </svg>
+          </div>
+        </div>
+        <div class="hero-foot"><span>FLOOD MITIGATION</span><i></i><span>WATER RETENTION</span><i></i><span>MICRO HYDROPOWER</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-copy">
+          <div class="eyebrow">01 / About the project</div>
+          <h2>Turning urban water challenges into new opportunities.</h2>
+          <p>When heavy rainfall exceeds drainage capacity, flooding can disrupt daily life and strain infrastructure. This concept integrates runoff management by temporarily storing water underground and potentially using its flow to drive a micro-hydro turbine.</p>
+          <p>It aims to bring together flood mitigation, water storage, and renewable energy exploration in a system that can be adapted to site conditions.</p>
+        </div>
+        <div class="about-cards">
+          <article class="about-card"><span class="icon" aria-hidden="true">◎</span><div><h3>Development objective</h3><p>Conceptually integrate runoff management and small-scale energy generation.</p></div></article>
+          <article class="about-card"><span class="icon" aria-hidden="true">⌘</span><div><h3>Systems approach</h3><p>A modular, monitoring-based approach that requires site-specific technical validation.</p></div></article>
+          <div class="note">Academic concept. Implementation requires hydrological, flow-rate, geotechnical, structural, environmental, and safety assessments.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark workflow" id="system">
+      <div class="wrap">
+        <div class="eyebrow">02 / System workflow</div>
+        <h2 class="section-title">Seven steps. <span>One connected system.</span></h2>
+        <p class="section-intro">A conceptual flow of water and energy from the road surface to underground storage.</p>
+        <div class="workflow-grid">
+          <article class="step"><span class="step-number">STEP 01 · INTAKE</span><h3>Rainwater enters</h3><p>Surface runoff is directed into the drainage system.</p></article>
+          <article class="step"><span class="step-number">STEP 02 · GATE</span><h3>Drain cover opens</h3><p>An automated cover opens when the system requires incoming flow.</p></article>
+          <article class="step"><span class="step-number">STEP 03 · TRANSFER</span><h3>Water flows to the tank</h3><p>A connecting channel carries water to the underground storage chamber.</p></article>
+          <article class="step"><span class="step-number">STEP 04 · FILTER</span><h3>Debris is filtered</h3><p>A preliminary filter traps debris and particles before the water continues downstream.</p></article>
+          <article class="step"><span class="step-number">STEP 05 · TURBINE</span><h3>Flow turns the turbine</h3><p>Controlled flow drives the micro-hydro turbine.</p></article>
+          <article class="step"><span class="step-number">STEP 06 · GENERATION</span><h3>Generator produces power</h3><p>The turbine drives the generator, converting mechanical energy into electricity.</p></article>
+          <article class="step"><span class="step-number">STEP 07 · CONTROL</span><h3>Control panel manages power</h3><p>The panel monitors system status and regulates output.</p></article>
+        </div>
+        <div class="flow-line"><span>RAIN</span><b>→</b><span>CAPTURE</span><b>→</b><span>STORE</span><b>→</b><span>CONVERT</span><b>→</b><span>CONTROL</span></div>
+      </div>
+    </section>
+
+    <section class="section components" id="components">
+      <div class="wrap">
+        <div class="eyebrow">03 / Main components</div>
+        <h2 class="section-title">Built from connected <span>systems.</span></h2>
+        <p class="section-intro">Key components in this concept. Specifications and designs should be verified through engineering studies.</p>
+        <div class="component-grid">
+          <article class="component"><div class="component-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h18M4 12h16M6 16h12M7 5v14m10-14v14"/></svg></div><small>01 / INTAKE</small><h3>Drainage System</h3><p>Captures and directs surface runoff to the storage system.</p></article>
+          <article class="component"><div class="component-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16M7 4v3m5 5v5m5-10v3"/></svg></div><small>02 / GATE</small><h3>Automatic Drainage Cover</h3><p>An automated drainage cover designed to open or close as operating conditions require.</p></article>
+          <article class="component"><div class="component-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6h14v14H5zM8 3h8v3M7 14q2-2 4 0t5 0"/></svg></div><small>03 / STORAGE</small><h3>Underground Water Storage</h3><p>Temporarily stores runoff; capacity is determined through site analysis.</p></article>
+          <article class="component"><div class="component-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h14l-5 7v7l-4 2v-9zM8 8h8"/></svg></div><small>04 / TREATMENT</small><h3>Water Filtration System</h3><p>Removes debris and sediment carried by runoff to protect equipment.</p></article>
+          <article class="component"><div class="component-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 4c-2 3-2 5 0 8 2-3 2-5 0-8zm8 8c-3-2-5-2-8 0 3 2 5 2 8 0zm-8 8c2-3 2-5 0-8-2 3-2 5 0 8zM4 12c3 2 5 2 8 0-3-2-5-2-8 0z"/></svg></div><small>05 / CONVERSION</small><h3>Micro Hydro Turbine</h3><p>Converts flow energy into mechanical energy; turbine type depends on flow rate and hydraulic head.</p></article>
+          <article class="component"><div class="component-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 5 13h6l-1 9 9-12h-6z"/></svg></div><small>06 / GENERATION</small><h3>Electric Generator</h3><p>Converts mechanical rotation into electrical energy for planned use.</p></article>
+          <article class="component"><div class="component-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h4m-4 3h8M9 2v2m6-2v2"/></svg></div><small>07 / MONITORING</small><h3>Smart Control Panel</h3><p>Monitors sensor readings and operating status to support coordinated responses.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" id="simulation">
+      <div class="wrap">
+        <div class="eyebrow">04 / Interactive simulation</div>
+        <h2 class="section-title">See the system <span>respond.</span></h2>
+        <p class="section-intro">Choose a rainfall scenario to see the conceptual system respond. Percentages do not represent actual capacity.</p>
+        <div class="sim-shell">
+          <div class="sim-header"><div><strong>FLOOD STORAGE SIMULATOR</strong><small>CONCEPT MODEL · FOR PRESENTATION ONLY</small></div><span class="demo">DEMO DATA</span></div>
+          <div class="sim-content">
+            <div class="sim-controls">
+              <h3>Rainfall scenario</h3><p>Select a condition to start the simulation.</p>
+              <div class="mode-list" role="group" aria-label="Choose a simulation condition">
+                <button class="mode selected" type="button" data-mode="normal" aria-pressed="true"><span><b>Normal Condition</b><small>Low flow</small></span><span class="check" aria-hidden="true">✓</span></button>
+                <button class="mode" type="button" data-mode="heavy" aria-pressed="false"><span><b>Heavy Rain</b><small>Increasing flow</small></span><span class="check" aria-hidden="true">✓</span></button>
+                <button class="mode" type="button" data-mode="flood" aria-pressed="false"><span><b>Flood Condition</b><small>Very high flow</small></span><span class="check" aria-hidden="true">✓</span></button>
+              </div>
+              <div class="meter">
+                <div class="meter-label"><span>ESTIMATED TANK LEVEL</span><strong id="level-value">23%</strong></div>
+                <div class="meter-track" aria-hidden="true"><div class="meter-fill" id="level-fill" style="width: 23%"></div></div>
+                <div class="meter-note">DEMO · NOT MEASURED · NOT A DESIGN CAPACITY</div>
+              </div>
+            </div>
+            <div>
+              <div class="sim-stage" id="sim-stage" data-mode="normal" role="img" aria-label="Tank and water flow simulation">
+                <div class="sim-label">UNDERGROUND RETENTION TANK</div><div class="weather" id="weather">NORMAL</div>
+                <div class="rain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="building one" aria-hidden="true"></div><div class="building two" aria-hidden="true"></div><div class="building three" aria-hidden="true"></div>
+                <div class="inlet-label">RAIN INLET</div><div class="inlet-pipe" aria-hidden="true"></div>
+                <div class="filter-box">FILTER</div><div class="pipe-in" aria-hidden="true"></div>
+                <div class="tank"><div class="tank-title">UNDERGROUND STORAGE TANK</div><div class="sensor-line" aria-hidden="true"></div><div class="sensor-dot" aria-hidden="true"></div><div class="water" id="tank-water"></div><div class="tank-value" id="tank-value">23%</div></div><div class="sensor-label">HC-SR04</div>
+                <div class="flow-path flow-to-pump"><i class="stream"></i></div><div class="flow-path flow-to-turbine"><i class="stream"></i></div><div class="flow-path flow-outlet"><i class="stream"></i></div>
+                <div class="arduino"><small>UNO</small>ARDUINO</div><div class="control-wire" aria-hidden="true"></div>
+                <div class="pump" aria-label="Pump"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="12"/><path d="M16 7a9 9 0 1 1-8 13"/></svg>PUMP</div>
+                <div class="generator-wire" aria-hidden="true"></div><div class="generator" id="generator">GENERATOR<br>OFF</div>
+                <div class="turbine" aria-label="Turbine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="2"/><path d="M12 2v8m0 4v8M2 12h8m4 0h8M5 5l5 5m4 4 5 5m0-14-5 5m-4 4-5 5"/></svg></div>
+                <div class="turbine-label">TURBINE</div><div class="outlet-label">WATER OUTLET</div>
+                <div class="rain-status" id="rain-status">FLOW TO TURBINE · PUMP ON</div>
+              </div>
+              <div class="status-row" aria-live="polite">
+                <div class="status">WATER FLOW<strong id="flow-status">LOW</strong></div>
+                <div class="status">TURBINE<strong id="turbine-status">IDLE</strong></div>
+                <div class="status">GENERATOR<strong id="generator-status">OFF</strong></div>
+                <div class="status">CONTROL PANEL<strong class="on" id="panel-status">STANDBY</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="sim-foot">Interactive visual model for presentation. Demo values do not represent field data or tested performance.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="wrap impact-grid">
+        <div>
+          <div class="eyebrow">05 / Benefits</div>
+          <h2 class="section-title">Designed for a more <span>resilient city.</span></h2>
+          <p class="section-intro">The following potential benefits are conceptual goals, not measured outcomes.</p>
+          <ul class="list">
+            <li>Reduce flood risk by lowering peak loads on drainage systems.</li>
+            <li>Temporarily store floodwater before its controlled release.</li>
+            <li>Generate energy from water flow when conditions are suitable.</li>
+            <li>Support exploration of small-scale renewable energy.</li>
+            <li>Support more sustainable urban infrastructure.</li>
+          </ul>
+        </div>
+        <div class="challenges">
+          <div class="eyebrow">06 / Engineering challenges</div>
+          <h2 class="section-title">Questions worth <span>solving.</span></h2>
+          <ul class="list">
+            <li>Construction, operating, and lifecycle costs.</li>
+            <li>System maintenance and inspection access.</li>
+            <li>Filter blockage from debris and sediment.</li>
+            <li>Water flow availability and hydraulic head.</li>
+            <li>Turbine efficiency under actual flow conditions.</li>
+            <li>Underground structural safety and geotechnical conditions.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark gallery" id="gallery">
+      <div class="wrap">
+        <div class="eyebrow">07 / Project gallery</div>
+        <h2 class="section-title">A closer look at the <span>concept.</span></h2>
+        <p class="section-intro">Concept illustrations. Select a card to learn more.</p>
+        <div class="gallery-grid">
+          <button class="gallery-card" type="button" data-title="Integrated system overview" data-description="A cross-section concept integrating drainage, filtration, underground storage, and micro-hydropower.">
+            <span class="gallery-image"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 35h90M12 34V15h18v19m7 0V7h22v27m21 0V17h16v17M20 36v16h46v25H20zM66 64h12V52h12v26H78V64M28 45h28"/></svg></span><span class="gallery-label"><small>CONCEPT / 01</small>Integrated system overview</span>
+          </button>
+          <button class="gallery-card" type="button" data-title="Underground retention" data-description="A concept for temporary underground storage with a controlled flow path.">
+            <span class="gallery-image"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="17" y="25" width="66" height="55" rx="7"/><path d="M19 54q12-8 24 0t24 0 16 0M28 15v10m44-10v10M28 42h44"/></svg></span><span class="gallery-label"><small>STORAGE / 02</small>Underground retention</span>
+          </button>
+          <button class="gallery-card" type="button" data-title="Micro hydropower conversion" data-description="Conceptual details of a micro-hydro turbine, generator, and output path to the control panel.">
+            <span class="gallery-image"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><circle cx="42" cy="51" r="25"/><path d="M41 27q-8 15 1 24 9-9-1-24m26 24q-15-8-24 1 9 9 24-1M42 76q8-15-1-24-9 9 1 24M17 51q15 8 24-1-9-9-24 1m50 0h12V34h12v34H79V51"/></svg></span><span class="gallery-label"><small>ENERGY / 03</small>Micro hydropower</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section conclusion">
+      <div class="wrap conclusion-card">
+        <div class="eyebrow">08 / Conclusion & next steps</div>
+        <div class="conclusion-grid">
+          <h2>Infrastructure that <span>works with water.</span></h2>
+          <div><p>Smart Flood Storage & Micro Hydropower System presents an integrated concept for underground runoff storage and energy generation from water flow. It connects flood resilience with small-scale energy infrastructure.</p><p>Next steps include site mapping, hydrological analysis, storage capacity sizing, evaluation of hydraulic head and turbine options, structural and geotechnical assessments, and operations and maintenance planning.</p><a class="button" href="#simulation">Try the Demo Simulation →</a></div>
+        </div>
+        <div class="next-steps"><span>SITE STUDY</span><span>→</span><span>HYDROLOGY</span><span>→</span><span>ENGINEERING DESIGN</span><span>→</span><span>PILOT & MONITOR</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-row"><span>SMART FLOOD STORAGE & MICRO HYDROPOWER SYSTEM</span><span>PROJECT CONCEPT · SIMULATION VALUES ARE DEMO ONLY</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+
+  <dialog id="gallery-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" aria-label="Close">Close ✕</button>
+    <div class="eyebrow">Project gallery</div><h2 id="dialog-title"></h2><p id="dialog-description"></p>
+  </dialog>
+
+  <script>
+    (() => {
+      "use strict";
+      const scenarios = {
+        normal: { level: 23, flow: "LOW", turbine: "IDLE", generator: "OFF", panel: "STANDBY", weather: "NORMAL" },
+        heavy: { level: 64, flow: "MEDIUM", turbine: "SPINNING", generator: "ON", panel: "GENERATING", weather: "HEAVY RAIN" },
+        flood: { level: 91, flow: "HIGH", turbine: "SPINNING", generator: "ON", panel: "HIGH ALERT", weather: "FLOOD" }
+      };
+      const stage = document.querySelector("#sim-stage");
+      const buttons = [...document.querySelectorAll(".mode")];
+      const setText = (selector, value) => { document.querySelector(selector).textContent = value; };
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const mode = button.dataset.mode;
+          const scenario = scenarios[mode];
+          if (!scenario) return;
+          buttons.forEach((item) => {
+            const active = item === button;
+            item.classList.toggle("selected", active);
+            item.setAttribute("aria-pressed", String(active));
+          });
+          stage.dataset.mode = mode;
+          stage.setAttribute("aria-label", `Simulation under ${button.querySelector("b").textContent}, water level ${scenario.level} percent`);
+          document.querySelector("#tank-water").style.height = `${scenario.level}%`;
+          document.querySelector("#level-fill").style.width = `${scenario.level}%`;
+          setText("#level-value", `${scenario.level}%`);
+          setText("#tank-value", `${scenario.level}%`);
+          setText("#flow-status", scenario.flow);
+          setText("#turbine-status", scenario.turbine);
+          setText("#generator-status", scenario.generator);
+          setText("#panel-status", scenario.panel);
+          setText("#weather", scenario.weather);
+          setText("#rain-status", scenario.flow === "LOW" ? "FLOW TO TURBINE · PUMP ON" : `FLOW · ${scenario.flow}`);
+          document.querySelector("#generator").innerHTML = `GENERATOR<br>${scenario.generator}`;
+          document.querySelector("#generator").classList.toggle("on", scenario.generator === "ON");
+          document.querySelector("#generator-status").classList.toggle("on", scenario.generator === "ON");
+          document.querySelector("#turbine-status").classList.toggle("on", scenario.turbine === "SPINNING");
+          document.querySelector("#flow-status").classList.toggle("on", scenario.flow !== "LOW");
+          document.querySelector("#panel-status").classList.toggle("on", true);
+        });
+      });
+
+      const menuButton = document.querySelector(".menu-toggle");
+      const nav = document.querySelector("#primary-nav");
+      const closeMenu = () => {
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+        menuButton.textContent = "☰";
+      };
+      menuButton.addEventListener("click", () => {
+        const open = menuButton.getAttribute("aria-expanded") !== "true";
+        nav.classList.toggle("open", open);
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        menuButton.textContent = open ? "✕" : "☰";
+      });
+      nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+      document.addEventListener("click", (event) => {
+        if (!nav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+      });
+
+      const dialog = document.querySelector("#gallery-dialog");
+      document.querySelectorAll(".gallery-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          setText("#dialog-title", card.dataset.title);
+          setText("#dialog-description", card.dataset.description);
+          dialog.showModal();
+        });
+      });
+      document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && nav.classList.contains("open")) closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>
